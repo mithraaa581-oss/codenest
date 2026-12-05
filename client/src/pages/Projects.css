@@ -1,0 +1,139 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+.filters__btn {
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filters__btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.filters__btn.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+}
+.project__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.project__hours {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.project h2 {
+  font-size: var(--text-xl);
+  margin: var(--space-4) 0 var(--space-2);
+}
+.project > p {
+  color: var(--color-text-muted);
+}
+.project__stage {
+  font-size: var(--text-sm);
+  margin-top: auto; /* push stage, skills and steps to the bottom of the card */
+}
+
+.project__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.project__skills li {
+  padding: 0.1em 0.6em;
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.project__steps {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+.project__steps summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.project__steps ol {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-5);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.toolbar .filters {
+  margin-bottom: 0;
+}
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+}
+.search svg {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+.search .input {
+  padding-left: 2.5rem;
+}
+.results-count {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7);
+  text-align: center;
+  color: var(--color-text-muted);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+/* Gradient stripe along the top of each card (a background, so rounded corners still work). */
+.project {
+  background: var(--gradient-brand) top / 100% 4px no-repeat, var(--color-surface);
+}

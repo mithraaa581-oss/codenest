@@ -1,0 +1,12 @@
+{
+  "name": "codenest",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CodeNest: learn full-stack development. Run these scripts from this folder; they forward to client/.",
+  "scripts": {
+    "postinstall": "npm install --prefix client",
+    "dev": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "preview": "npm run preview --prefix client"
+  }
+}

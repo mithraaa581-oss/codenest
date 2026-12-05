@@ -1,0 +1,104 @@
+.code-block {
+  margin: 0;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.code-block__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--code-border);
+  font-size: var(--text-xs);
+  color: var(--code-comment);
+}
+
+/* The three "window" dots, like a macOS editor. */
+.code-block__dots {
+  display: flex;
+  gap: 6px;
+}
+.code-block__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.code-block__dots i:nth-child(2) { background: #febc2e; }
+.code-block__dots i:nth-child(3) { background: #28c840; }
+
+.code-block__title {
+  font-family: var(--font-mono);
+  color: var(--code-text);
+}
+.code-block__lang {
+  margin-left: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.code-block__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font: inherit;
+  color: var(--code-text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.code-block__copy:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.code-block__pre {
+  margin: 0;
+  padding: var(--space-4) 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--code-text);
+}
+.code-block__pre code {
+  display: block;
+  min-width: max-content;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.code-block__line {
+  display: flex;
+  padding-right: var(--space-5);
+  white-space: pre;
+}
+.code-block__line:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.code-block__num {
+  flex-shrink: 0;
+  width: 3rem;
+  padding-right: var(--space-4);
+  text-align: right;
+  color: #4a5584;
+  user-select: none;
+}
+
+/* Token colours (set in tokens.css) */
+.tok-comment { color: var(--code-comment); font-style: italic; }
+.tok-keyword { color: var(--code-keyword); }
+.tok-string  { color: var(--code-string); }
+.tok-number  { color: var(--code-number); }
+.tok-tag     { color: var(--code-tag); }
+.tok-attr    { color: var(--code-attr); }
+.tok-fn      { color: var(--code-fn); }

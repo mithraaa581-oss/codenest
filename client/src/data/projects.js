@@ -1,0 +1,66 @@
+// PROJECT IDEAS
+// Real projects are the best way to learn. Each one lists the skills it practises
+// and the roadmap stage you should finish before starting it.
+
+export const projects = [
+  {
+    id: 'profile-page',
+    title: 'Personal Profile Page',
+    level: 'Beginner',
+    hours: 4,
+    stage: 'Web Foundations',
+    description: 'A one-page site about you: a photo, a short bio, your interests and links.',
+    skills: ['HTML', 'CSS', 'Flexbox'],
+    steps: ['Write the HTML structure with semantic tags', 'Style it with a colour palette and fonts', 'Make it look good on a phone'],
+  },
+  {
+    id: 'todo-app',
+    title: 'To-Do List',
+    level: 'Beginner',
+    hours: 6,
+    stage: 'JavaScript Essentials',
+    description: 'Add, complete and delete tasks. Save them so they survive a page refresh.',
+    skills: ['DOM', 'Events', 'localStorage'],
+    steps: ['Build the form and list in HTML', 'Add tasks with JavaScript on submit', 'Save and load tasks with localStorage'],
+  },
+  {
+    id: 'weather',
+    title: 'Weather Dashboard',
+    level: 'Beginner',
+    hours: 8,
+    stage: 'JavaScript Essentials',
+    description: 'Search for a city and show the current weather from a free public API.',
+    skills: ['fetch', 'async/await', 'APIs'],
+    steps: ['Pick a free weather API', 'Fetch data when the user searches', 'Show loading and error states'],
+  },
+  {
+    id: 'recipe-finder',
+    title: 'Recipe Finder',
+    level: 'Intermediate',
+    hours: 12,
+    stage: 'Frontend with React',
+    description: 'A React app with search, filters and a details page for each recipe.',
+    skills: ['React', 'State', 'React Router'],
+    steps: ['Split the UI into components', 'Store search and filters in state', 'Add a route for each recipe'],
+  },
+  {
+    id: 'notes-api',
+    title: 'Notes REST API',
+    level: 'Intermediate',
+    hours: 10,
+    stage: 'Backend with Node.js',
+    description: 'An Express API to create, read, update and delete notes.',
+    skills: ['Node.js', 'Express', 'REST'],
+    steps: ['Set up an Express server', 'Write CRUD routes for /notes', 'Test every endpoint with a tool like Thunder Client'],
+  },
+  {
+    id: 'fullstack-journal',
+    title: 'Full-Stack Journal',
+    level: 'Advanced',
+    hours: 25,
+    stage: 'Ship It',
+    description: 'Sign up, log in and keep a private journal. React frontend, Express backend, real database — deployed online.',
+    skills: ['React', 'Express', 'SQL', 'Auth', 'Deployment'],
+    steps: ['Design the database tables', 'Build the API with authentication', 'Connect the React frontend', 'Deploy both parts'],
+  },
+];

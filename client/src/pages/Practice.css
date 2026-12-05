@@ -1,0 +1,82 @@
+.practice__summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.practice__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  border-radius: var(--radius-full);
+}
+.practice__stat svg {
+  color: var(--color-primary);
+}
+.practice__stat--muted {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+.practice__stat--muted svg {
+  color: var(--color-text-muted);
+}
+
+.quiz-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 4px solid var(--hue);
+  background: linear-gradient(160deg, var(--hue-soft), var(--color-surface) 45%);
+}
+.quiz-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quiz-card__best {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--hue-text);
+}
+.quiz-card__best.is-perfect {
+  color: var(--color-warning);
+}
+.quiz-card h2 {
+  font-size: var(--text-xl);
+  margin: var(--space-4) 0 var(--space-1);
+}
+.quiz-card p {
+  color: var(--color-text-muted);
+  flex: 1; /* pushes the footer to the bottom so cards line up */
+}
+.quiz-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.quiz-card__count {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.quiz-card__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--color-border);
+}
+.quiz-card__bar span {
+  display: block;
+  height: 100%;
+  background: var(--hue);
+}

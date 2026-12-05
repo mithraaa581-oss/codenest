@@ -1,0 +1,132 @@
+/*
+  DESIGN TOKENS
+  -------------
+  Every colour, size and shadow in CodeNest comes from these CSS variables.
+  Change a value here and the whole app updates — that is what a design system gives you.
+
+  Dark mode works by redefining the same variables under [data-theme='dark'].
+  Components never hard-code colours, so they switch automatically.
+*/
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-bg: #ffffff;
+  --color-bg-soft: #f6f7fe;        /* very light lavender page sections */
+  --color-surface: #ffffff;        /* cards */
+  --color-surface-raised: #fbfcff; /* inputs, code blocks inside cards */
+  --color-border: #e3e6f3;
+  --color-border-strong: #cfd4ea;
+
+  /* Text */
+  --color-text: #0f1e3d;           /* navy: main text */
+  --color-text-muted: #4a5878;     /* secondary text (passes WCAG AA on white) */
+
+  /* Brand */
+  --color-primary: #4f46e5;        /* indigo: links, accents, text on light backgrounds */
+  --color-primary-solid: #4f46e5;  /* button backgrounds (white text sits on it) */
+  --color-primary-solid-hover: #4338ca;
+  --color-primary-soft: #eef0ff;   /* tinted backgrounds for icons/badges */
+  --color-accent: #2563eb;
+  --color-violet: #7c3aed;
+  --color-pink: #db2777;
+  --color-focus: #6366f1;
+
+  /* Status (each has a soft background partner) */
+  --color-success: #15803d;
+  --color-success-soft: #e8f7ee;
+  --color-warning: #b45309;
+  --color-warning-soft: #fdf3e3;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fdeaea;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%);
+  --gradient-text: linear-gradient(90deg, #a5b4fc 0%, #c4b5fd 45%, #f9a8d4 100%);
+  --gradient-hero:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(124, 58, 237, 0.45), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 90% 20%, rgba(37, 99, 235, 0.4), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 60% 100%, rgba(219, 39, 119, 0.25), transparent 70%),
+    #0b1026;
+
+  /* Code blocks are dark in both themes, like most code editors. */
+  --code-bg: #0f1530;
+  --code-border: #232c52;
+  --code-text: #e4e8ff;
+  --code-comment: #7d89b8;
+  --code-keyword: #c4a5ff;
+  --code-string: #9be5a8;
+  --code-number: #ffb86b;
+  --code-tag: #7dd3fc;
+  --code-attr: #f9a8d4;
+  --code-fn: #8fb5ff;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: clamp(2.25rem, 5vw, 3.5rem); /* grows with screen width */
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 30, 61, 0.06);
+  --shadow-md: 0 4px 16px rgba(15, 30, 61, 0.08);
+  --shadow-lg: 0 18px 48px rgba(15, 30, 61, 0.14);
+  --shadow-glow: 0 10px 30px rgba(79, 70, 229, 0.3);
+
+  /* Layout */
+  --container-width: 1160px;
+  --nav-height: 64px;
+  --transition: 150ms ease;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0a0f1f;
+  --color-bg-soft: #0f1630;
+  --color-surface: #131b36;
+  --color-surface-raised: #182142;
+  --color-border: #253056;
+  --color-border-strong: #34406c;
+
+  --color-text: #e8ecff;
+  --color-text-muted: #a4aecb;
+
+  --color-primary: #a5b4fc;
+  --color-primary-solid: #5b54ec;
+  --color-primary-solid-hover: #4f46e5;
+  --color-primary-soft: rgba(129, 140, 248, 0.14);
+  --color-accent: #93c5fd;
+  --color-focus: #a5b4fc;
+
+  --color-success: #4ade80;
+  --color-success-soft: rgba(74, 222, 128, 0.12);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.12);
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.45);
+}

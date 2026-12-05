@@ -1,0 +1,176 @@
+.navbar {
+  position: sticky; /* stays at the top while scrolling */
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--transition);
+}
+.navbar.is-scrolled {
+  box-shadow: var(--shadow-md);
+}
+/* A thin gradient line along the very top. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--gradient-brand);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.navbar__brand-accent {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+.navbar__link:hover {
+  color: var(--color-text);
+  background: var(--color-bg-soft);
+}
+.navbar__link.active {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+/* Small circular progress indicator (a conic-gradient "ring"). */
+.navbar__progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  transition: border-color var(--transition);
+}
+.navbar__progress:hover {
+  border-color: var(--color-primary);
+}
+.navbar__progress-ring {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--color-bg) 55%, transparent 57%),
+    conic-gradient(#7c3aed calc(var(--p) * 1%), var(--color-border) 0);
+}
+
+.navbar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.navbar__icon-btn:hover {
+  background: var(--color-bg-soft);
+  border-color: var(--color-border);
+}
+
+.navbar__toggle {
+  display: none;
+}
+
+/* Small screens: hide links behind the menu button. */
+@media (max-width: 760px) {
+  .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .navbar__links {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    margin: 0;
+    padding: var(--space-3) var(--space-4) var(--space-5);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+  }
+  .navbar__links.is-open {
+    display: flex;
+  }
+
+  .navbar__link {
+    padding: var(--space-3);
+  }
+
+  .navbar__progress {
+    margin: var(--space-3) 0 0;
+    align-self: flex-start;
+  }
+}
+
+/* Profile avatar link: gets a coloured ring when you are on the profile page. */
+.navbar__avatar {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.navbar__avatar:hover {
+  transform: scale(1.06);
+}
+.navbar__avatar.active {
+  border-color: var(--color-primary);
+}

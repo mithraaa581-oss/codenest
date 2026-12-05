@@ -1,0 +1,14 @@
+/* Sticky footer: the page is a column, and <main> grows to fill the space. */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout__main {
+  flex: 1;
+}
+
+.layout__main:focus {
+  outline: none; /* focused only by the skip link; no ring needed on the whole page */
+}

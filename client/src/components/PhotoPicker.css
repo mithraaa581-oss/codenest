@@ -1,0 +1,66 @@
+.photo-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+/* The avatar itself is the drop zone / button. */
+.photo-picker__drop {
+  position: relative;
+  padding: 0;
+  border: 3px dashed transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.photo-picker__drop:hover,
+.photo-picker__drop.is-dragging {
+  border-color: var(--color-primary);
+}
+.photo-picker__drop.is-dragging {
+  transform: scale(1.05);
+}
+
+/* Dark circle with a camera icon, shown on hover. */
+.photo-picker__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(11, 16, 38, 0.55);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.photo-picker__drop:hover .photo-picker__overlay,
+.photo-picker__drop:focus-visible .photo-picker__overlay,
+.photo-picker__drop.is-dragging .photo-picker__overlay {
+  opacity: 1;
+}
+
+.photo-picker__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 220px;
+}
+.photo-picker__hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.photo-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
