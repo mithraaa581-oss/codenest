@@ -64,7 +64,7 @@ This creates `catalyst.json` and `app-config.json`.
 ## 5. Deploy
 
 ```bash
-catalyst deploy appsail
+catalyst deploy --only appsail:codenest
 ```
 
 At the end, the CLI prints your app's address, something like
@@ -74,7 +74,7 @@ At the end, the CLI prints your app's address, something like
 
 1. In the Catalyst console, open your project → **AppSail** → `codenest` → **Configurations → Environment variables**.
 2. Add `ANTHROPIC_API_KEY` with your key (it starts with `sk-ant-`). Catalyst stores it encrypted.
-3. Save. Redeploy (`catalyst deploy appsail`) or restart the app if the console asks you to.
+3. Save. Redeploy (`catalyst deploy --only appsail:codenest`) or restart the app if the console asks you to.
 
 ## 7. Check it works
 
@@ -89,7 +89,7 @@ At the end, the CLI prints your app's address, something like
 |---|---|
 | Chat says *"API key problem"* | `ANTHROPIC_API_KEY` is missing or wrong (step 6). |
 | App fails to start: *Cannot find package 'express'* | `node_modules` is missing. Run `npm run build:catalyst` again, then deploy. |
-| Page shows an old version | Run `npm run build:catalyst` **before** `catalyst deploy appsail`. |
+| Page shows an old version | Run `npm run build:catalyst` **before** deploying. |
 | The reply appears all at once instead of word by word | Catalyst's network is holding the stream back. The chat still works. |
 | Want to test without spending money | Add the environment variable `MOCK_AI` = `1` for canned replies. Remove it to go live. |
 | *"You have sent a lot of messages"* | The limit is 40 messages per visitor per hour. Change it with the `CHAT_LIMIT_PER_HOUR` variable. |

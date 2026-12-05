@@ -1,0 +1,36 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "112184000000018004",
+      "name": "CodeNest",
+      "domain": {
+        "id": "50048605461",
+        "name": "codenest-60099004427.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60099004427",
+          "name": "Development",
+          "type": 3
+        },
+        {
+          "idx": 2,
+          "id": "50048605466",
+          "name": "Production",
+          "type": 1
+        }
+      ]
+    }
+  ]
+}
