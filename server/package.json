@@ -1,0 +1,20 @@
+{
+  "name": "codenest-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CodeNest API: the AI mentor chat endpoint (keeps the Anthropic API key off the website).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5"
+  }
+}

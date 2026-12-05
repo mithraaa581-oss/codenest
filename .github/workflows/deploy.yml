@@ -41,6 +41,9 @@ jobs:
         env:
           # The site lives at /<repo-name>/ on GitHub Pages.
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Address of the mentor server on Render. Set it in the repository's
+          # Settings > Secrets and variables > Actions > Variables tab (name: VITE_API_URL).
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
 
       # GitHub Pages shows 404.html for any URL it has no file for (like /codenest/learn/git).
       # Making it a copy of index.html lets React Router handle those URLs instead.

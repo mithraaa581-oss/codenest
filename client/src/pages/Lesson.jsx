@@ -2,13 +2,14 @@
 // useParams() reads the :topicId part of the URL.
 import { Link, useParams } from 'react-router-dom';
 import {
-  AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Circle, Clock, Lightbulb,
+  AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Circle, Clock, Lightbulb, Sparkles,
 } from 'lucide-react';
 
 import { allTopics, findTopic, roadmap } from '../data/roadmap.js';
 import { lessons } from '../data/lessons.js';
 import { useProgress } from '../hooks/useProgress.js';
 import CodeBlock from '../components/CodeBlock.jsx';
+import { openMentorChat } from '../utils/chatEvents.js';
 import NotFound from './NotFound.jsx';
 import './Lesson.css';
 
@@ -151,6 +152,13 @@ export default function Lesson() {
                 </li>
               ))}
             </ol>
+            <button
+              type="button"
+              className="btn btn--gradient btn--sm lesson__toc-quiz"
+              onClick={() => openMentorChat(`I'm reading the "${topic.title}" lesson and I'm still a bit confused. Can you explain it in another way, with a small example?`)}
+            >
+              <Sparkles size={16} aria-hidden /> Still confused? Ask the mentor
+            </button>
             <Link to="/practice" className="btn btn--secondary btn--sm lesson__toc-quiz">
               Test yourself with a quiz
             </Link>

@@ -5,6 +5,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
+import ChatWidget from '../chat/ChatWidget.jsx';
 import './Layout.css';
 
 export default function Layout() {
@@ -31,6 +32,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {/* The AI mentor chat bubble, available on every page. */}
+      <ChatWidget />
     </div>
   );
 }

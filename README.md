@@ -5,11 +5,13 @@ Learn. Practise. Build. A beginner-friendly site for learning full-stack develop
 ## Run it
 
 ```bash
-npm install     # installs everything (the client too)
-npm run dev     # starts the site
+npm install          # installs everything (client and server)
+npm run dev          # starts the website on http://localhost:5173
+npm run dev:server   # in a second terminal: starts the AI mentor server on http://localhost:3001
 ```
 
-Then open **http://localhost:5173**.
+The mentor needs an Anthropic API key in `server/.env` (copy `server/.env.example`).
+To try it without a key or any cost, set `MOCK_AI=1` there instead.
 
 > Opening `client/index.html` directly (double-click or VS Code "Live Server") shows a blank page.
 > The app is written in React/JSX, which the browser can't run until Vite translates it, so always use `npm run dev`.
@@ -20,27 +22,20 @@ Then open **http://localhost:5173**.
 - **Lessons** (`/learn/:topic`): explanations, key points, highlighted code you can copy, tips and common mistakes
 - **Practice**: 7 quizzes with explanations, keyboard shortcuts (1–4, Enter), saved best scores and an answer review
 - **Projects**: 6 portfolio projects, with search and difficulty filters
-- **Profile** (`/profile`): name, avatar, goal, stats, streaks, an activity calendar, achievements and a weekly goal
+- **Profile** (`/profile`): name, photo, goal, stats, streaks, an activity calendar, achievements and a weekly goal
+- **AI Mentor**: a chat on every page, powered by Claude. It clears up coding doubts and offers a supportive boost when a learner feels stuck or demotivated.
 - **Light and dark themes**
 
-All progress is saved in the browser (localStorage) until the backend is built.
+Progress, profile and chat history are saved in each visitor's browser (localStorage).
 
 ## Deployment
 
-The site is hosted on **GitHub Pages**: https://mithraaa581-oss.github.io/codenest/
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the step-by-step guide.
 
-Every push to `main` deploys automatically through [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
-
-1. installs dependencies and builds `client/` with `BASE_PATH=/codenest/` (the site lives in that folder)
-2. copies `index.html` to `404.html`, so links like `/codenest/learn/git` load the app instead of a GitHub error
-3. publishes `client/dist/` to Pages
-
-Watch a deployment in the repository's **Actions** tab. To deploy without a code change, use **Run workflow** there.
-
-> When the Express backend is added it will need its own host (for example Render or Railway),
-> because GitHub Pages can only serve static files.
+- Website → GitHub Pages: https://mithraaa581-oss.github.io/codenest/ (auto-deploys on every push to `main` via [.github/workflows/deploy.yml](.github/workflows/deploy.yml))
+- Mentor server → Render, configured by [render.yaml](render.yaml)
 
 ## Folders
 
 - `client/` — the React website (Vite)
-- `server/` — the backend (coming next)
+- `server/` — the Express API for the AI mentor (keeps the Anthropic API key secret)

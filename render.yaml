@@ -1,0 +1,18 @@
+# Render "Blueprint": tells Render how to run the CodeNest mentor server.
+# On render.com choose New > Blueprint, pick this repository, and fill in the two secret values.
+services:
+  - type: web
+    name: codenest-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ANTHROPIC_API_KEY
+        sync: false # secret: Render asks you for it, it is never stored in the repository
+      - key: ALLOWED_ORIGINS
+        sync: false # e.g. https://mithraaa581-oss.github.io

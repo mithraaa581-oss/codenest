@@ -246,3 +246,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.lesson__toc-quiz + .lesson__toc-quiz {
+  margin-top: var(--space-2);
+}
