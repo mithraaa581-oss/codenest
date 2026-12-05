@@ -1,6 +1,8 @@
 // CodeNest API server.
 // Its main job: receive chat messages from the website, ask Claude, and stream the reply back.
 // The Anthropic API key lives only here (in an environment variable), never in the website.
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
@@ -9,7 +11,14 @@ import Anthropic from '@anthropic-ai/sdk';
 import { validateChatRequest } from './validate.js';
 import { streamMentorReply } from './mentor.js';
 
-const PORT = Number(process.env.PORT) || 3001;
+// Zoho Catalyst AppSail gives the port in X_ZOHO_CATALYST_LISTEN_PORT;
+// most other hosts (Render, etc.) use PORT. Locally it falls back to 3001.
+const PORT = Number(process.env.X_ZOHO_CATALYST_LISTEN_PORT || process.env.PORT) || 3001;
+
+// When the built website sits next to the server in a "public" folder (the Catalyst bundle
+// made by `npm run build:catalyst`), this server hosts the website too: one app, one address.
+const PUBLIC_DIR = fileURLToPath(new URL('../public', import.meta.url));
+const SERVE_WEBSITE = existsSync(PUBLIC_DIR);
 
 // Which websites may call this API. In production set ALLOWED_ORIGINS to your site,
 // e.g. "https://mithraaa581-oss.github.io" (no trailing slash, no /codenest path).
@@ -79,6 +88,16 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
   res.end();
 });
 
+// Hosting the website (only in the Catalyst bundle). Any page address that is not a file,
+// like /roadmap or /learn/html-basics, gets index.html so React Router can show the page.
+if (SERVE_WEBSITE) {
+  app.use(express.static(PUBLIC_DIR, { maxAge: '1h' }));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api/')) return next();
+    res.sendFile('index.html', { root: PUBLIC_DIR });
+  });
+}
+
 // Turns API errors into messages a learner can understand (details stay in the server log).
 function friendlyError(err) {
   if (err instanceof Anthropic.RateLimitError) return 'The mentor is very busy right now. Please try again in a minute.';
@@ -90,6 +109,7 @@ function friendlyError(err) {
 
 app.listen(PORT, () => {
   console.log(`CodeNest API listening on http://localhost:${PORT}`);
+  if (SERVE_WEBSITE) console.log('Also serving the website from', PUBLIC_DIR);
   console.log(`Allowed origins: ${allowedOrigins.join(', ')}`);
   if (process.env.MOCK_AI === '1') console.log('Mock mode: replies are canned, no AI is called.');
 });

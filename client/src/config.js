@@ -4,10 +4,14 @@
 // - Locally it defaults to http://localhost:3001 (run `npm run dev` in server/).
 // - For the live site, set it when building, e.g. VITE_API_URL=https://codenest-api.onrender.com
 //   (the GitHub Actions workflow reads it from a repository variable).
+// - Set it to "/" when the server also hosts the website (the Zoho Catalyst setup):
+//   the chat then calls /api/chat on the same address as the page.
 // Anything starting with VITE_ ends up in the browser, so never put secrets here.
 
-export const API_URL = (
-  import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '')
-).replace(/\/$/, '');
+const raw = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:3001' : '');
 
-export const CHAT_ENABLED = API_URL !== '';
+const SAME_ORIGIN = raw === '/';
+
+export const API_URL = raw.replace(/\/$/, ''); // "/" becomes "", so requests go to "/api/chat"
+
+export const CHAT_ENABLED = SAME_ORIGIN || API_URL !== '';

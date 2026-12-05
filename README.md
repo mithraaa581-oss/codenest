@@ -30,7 +30,7 @@ Progress, profile and chat history are saved in each visitor's browser (localSto
 
 ## Deployment
 
-See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the step-by-step guide.
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** (GitHub Pages + Render) or **[CATALYST.md](CATALYST.md)** (Zoho Catalyst, everything in one app).
 
 - Website → GitHub Pages: https://mithraaa581-oss.github.io/codenest/ (auto-deploys on every push to `main` via [.github/workflows/deploy.yml](.github/workflows/deploy.yml))
 - Mentor server → Render, configured by [render.yaml](render.yaml)
