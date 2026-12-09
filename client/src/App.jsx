@@ -7,6 +7,7 @@ import Home from './pages/Home.jsx';
 import Roadmap from './pages/Roadmap.jsx';
 import Practice from './pages/Practice.jsx';
 import Projects from './pages/Projects.jsx';
+import Tutorials from './pages/Tutorials.jsx';
 import Lesson from './pages/Lesson.jsx';
 import Profile from './pages/Profile.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="roadmap" element={<Roadmap />} />
         <Route path="practice" element={<Practice />} />
         <Route path="projects" element={<Projects />} />
+        <Route path="tutorials" element={<Tutorials />} />
         {/* :topicId is a URL parameter: /learn/git gives topicId = "git" */}
         <Route path="learn/:topicId" element={<Lesson />} />
         <Route path="profile" element={<Profile />} />

@@ -22,6 +22,7 @@ export default function Footer() {
           <ul className="footer__links">
             <li><Link to="/roadmap">Roadmap</Link></li>
             <li><Link to="/practice">Practice</Link></li>
+            <li><Link to="/tutorials">Tutorials</Link></li>
             <li><Link to="/projects">Projects</Link></li>
             <li><Link to="/profile">My profile</Link></li>
           </ul>

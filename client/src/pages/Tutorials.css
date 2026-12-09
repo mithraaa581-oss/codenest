@@ -1,0 +1,104 @@
+.tutorials__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* Search box with the magnifying glass drawn inside the input. */
+.tutorials__search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 380px;
+}
+.tutorials__search svg {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+.tutorials__search .input {
+  padding-left: 2.5rem;
+}
+
+.tutorials__count {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.tutorials__subject {
+  margin-top: var(--space-7);
+}
+.tutorials__subject-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+.tutorials__subject-head h2 {
+  margin: 0;
+  font-size: var(--text-2xl);
+}
+.tutorials__lesson-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* auto-fill makes as many 280px-wide columns as fit: 3 on a laptop, 1 on a phone. */
+.tutorials__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tutorials__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+.tutorials__card .video-player {
+  margin-bottom: var(--space-2);
+}
+.tutorials__card span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.tutorials__none {
+  color: var(--color-text-muted);
+}
+
+.tutorials__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding: var(--space-7);
+  text-align: center;
+  color: var(--color-text-muted);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.tutorials__credit {
+  margin-top: var(--space-7);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}

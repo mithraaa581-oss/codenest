@@ -8,7 +8,9 @@ import {
 import { allTopics, findTopic, roadmap } from '../data/roadmap.js';
 import { lessons } from '../data/lessons.js';
 import { useProgress } from '../hooks/useProgress.js';
+import { subjectForTopic } from '../data/tutorials.js';
 import CodeBlock from '../components/CodeBlock.jsx';
+import VideoTutorials from '../components/VideoTutorials.jsx';
 import { openMentorChat } from '../utils/chatEvents.js';
 import NotFound from './NotFound.jsx';
 import './Lesson.css';
@@ -79,6 +81,9 @@ export default function Lesson() {
             <CodeBlock code={lesson.code.source} lang={lesson.code.lang} title={lesson.code.title} />
             <p className="lesson__hint">Copy it, run it, then change something and see what happens.</p>
           </section>
+
+          {/* Videos for this topic in English, Tamil or Hindi (data/tutorials.js). */}
+          <VideoTutorials subject={subjectForTopic(topicId)} />
 
           <div className="callouts">
             <aside className="callout callout--tip">

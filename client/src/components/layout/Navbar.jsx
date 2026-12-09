@@ -14,6 +14,7 @@ import './Navbar.css';
 const links = [
   { to: '/roadmap', label: 'Roadmap' },
   { to: '/practice', label: 'Practice' },
+  { to: '/tutorials', label: 'Tutorials' },
   { to: '/projects', label: 'Projects' },
 ];
 
