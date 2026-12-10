@@ -1,0 +1,66 @@
+{
+  "packageId": "io.github.mithraaa581.codenest",
+  "host": "mithraaa581-oss.github.io",
+  "name": "CodeNest",
+  "launcherName": "CodeNest",
+  "display": "standalone",
+  "themeColor": "#4F46E5",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#FFFFFF",
+  "enableNotifications": false,
+  "startUrl": "/codenest/",
+  "iconUrl": "https://mithraaa581-oss.github.io/codenest/icons/icon-512.png",
+  "maskableIconUrl": "https://mithraaa581-oss.github.io/codenest/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "C:/Users/A.Raishimi/codenest-signing/codenest-upload.keystore",
+    "alias": "codenest"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Roadmap",
+      "shortName": "Roadmap",
+      "url": "https://mithraaa581-oss.github.io/codenest/roadmap",
+      "chosenIconUrl": "https://mithraaa581-oss.github.io/codenest/icons/icon-192.png"
+    },
+    {
+      "name": "Tutorials",
+      "shortName": "Tutorials",
+      "url": "https://mithraaa581-oss.github.io/codenest/tutorials",
+      "chosenIconUrl": "https://mithraaa581-oss.github.io/codenest/icons/icon-192.png"
+    },
+    {
+      "name": "Practice",
+      "shortName": "Practice",
+      "url": "https://mithraaa581-oss.github.io/codenest/practice",
+      "chosenIconUrl": "https://mithraaa581-oss.github.io/codenest/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "unknown",
+  "webManifestUrl": "https://mithraaa581-oss.github.io/codenest/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://mithraaa581-oss.github.io/codenest/",
+  "minSdkVersion": 24,
+  "orientation": "any",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.0"
+}

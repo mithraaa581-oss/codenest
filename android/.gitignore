@@ -1,0 +1,11 @@
+# Build output and local machine settings: re-created on every build, never committed.
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.idsig
+# The signing key must NEVER be committed (it lives in C:\Users\<you>\codenest-signing).
+*.keystore
+*.jks
