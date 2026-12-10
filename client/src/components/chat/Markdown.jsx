@@ -3,7 +3,7 @@
 // Supported: paragraphs, - / 1. lists, ```code blocks```, `inline code`, **bold**, *italic*, [links](https://…).
 import CodeBlock from '../CodeBlock.jsx';
 
-const LANG_ALIASES = { javascript: 'js', typescript: 'js', ts: 'js', tsx: 'jsx', sh: 'bash', shell: 'bash', zsh: 'bash', md: 'markdown' };
+const LANG_ALIASES = { javascript: 'js', typescript: 'js', ts: 'js', tsx: 'jsx', sh: 'bash', shell: 'bash', zsh: 'bash', md: 'markdown', py: 'python', 'c++': 'cpp', c: 'cpp', cc: 'cpp' };
 
 // Inline formatting inside one line of text.
 function renderInline(text, keyPrefix) {

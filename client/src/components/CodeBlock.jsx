@@ -6,7 +6,7 @@ import { Check, Copy } from 'lucide-react';
 import { tokenize } from '../utils/highlight.js';
 import './CodeBlock.css';
 
-const LANG_LABEL = { js: 'JavaScript', jsx: 'React JSX', html: 'HTML', css: 'CSS', bash: 'Terminal', sql: 'SQL', json: 'JSON', markdown: 'Markdown' };
+const LANG_LABEL = { js: 'JavaScript', jsx: 'React JSX', html: 'HTML', css: 'CSS', bash: 'Terminal', sql: 'SQL', json: 'JSON', markdown: 'Markdown', python: 'Python', java: 'Java', cpp: 'C++', text: 'Output' };
 
 export default function CodeBlock({ code, lang = 'js', title, showLineNumbers = true }) {
   const [copied, setCopied] = useState(false);

@@ -74,7 +74,7 @@
 .tutorials__card .video-player {
   margin-bottom: var(--space-2);
 }
-.tutorials__card span {
+.tutorials__card > span {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
@@ -101,4 +101,130 @@
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   text-align: center;
+}
+
+/* ── Watch progress ─────────────────────────────────────────── */
+
+.tutorials__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* "Picked for you": the video on the left, the reason on the right (stacked on phones). */
+.tutorials__picked {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-5);
+  align-items: center;
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 2px solid transparent;
+  /* A gradient border: one background for the inside, one for the border box. */
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    var(--gradient-brand) border-box;
+}
+@media (max-width: 760px) {
+  .tutorials__picked {
+    grid-template-columns: 1fr;
+  }
+}
+.tutorials__picked-text h2 {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--text-2xl);
+}
+.tutorials__picked-text p {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+.tutorials__picked-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.2em 0.7em;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tutorials__picked-meta {
+  font-size: var(--text-sm);
+}
+.tutorials__picked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* "3 of 6 watched" next to each subject title. */
+.tutorials__subject-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.tutorials__subject-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.tutorials__bar {
+  width: 90px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+.tutorials__bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-success);
+  transition: width 300ms ease;
+}
+
+/* The small "Mark as watched" switch under each video. */
+.tutorials__watched-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tutorials__watched-btn:hover {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.tutorials__watched-btn.is-done {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorials__bar span {
+    transition: none;
+  }
 }

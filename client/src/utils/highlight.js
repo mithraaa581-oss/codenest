@@ -16,9 +16,42 @@ const JS = [
   ['number', NUMBER],
 ];
 
+// Java and C++ share the C-style comments, strings and function-call rules.
+const C_COMMENT = /\/\/.*|\/\*[\s\S]*?\*\//;
+const C_STRING = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])'/;
+const CALL = /\b[A-Za-z_]\w*(?=\()/;
+
+const PYTHON = [
+  ['comment', /#.*/],
+  ['string', /[fFrRbB]?"""[\s\S]*?"""|[fFrRbB]?'(?:\\.|[^'\\\n])*'|[fFrRbB]?"(?:\\.|[^"\\\n])*"/],
+  ['keyword', /\b(?:def|return|if|elif|else|for|while|in|not|and|or|import|from|as|class|True|False|None|try|except|finally|with|lambda|pass|break|continue|is|global|yield)\b/],
+  ['fn', CALL],
+  ['number', NUMBER],
+];
+
+const JAVA = [
+  ['comment', C_COMMENT],
+  ['string', C_STRING],
+  ['keyword', /\b(?:public|private|protected|static|final|void|class|interface|new|return|if|else|for|while|do|switch|case|default|break|continue|int|double|float|long|char|boolean|String|true|false|null|import|package|this|extends|implements|var|try|catch|throw)\b/],
+  ['fn', CALL],
+  ['number', NUMBER],
+];
+
+const CPP = [
+  ['comment', C_COMMENT],
+  ['tag', /#\s*include\s*<[^>]+>|#\w+/], // preprocessor lines such as #include <iostream>
+  ['string', C_STRING],
+  ['keyword', /\b(?:int|double|float|char|bool|void|auto|const|return|if|else|for|while|do|switch|case|default|break|continue|true|false|nullptr|using|namespace|std|class|struct|public|private|new|delete|string|vector|cout|cin|endl)\b/],
+  ['fn', CALL],
+  ['number', NUMBER],
+];
+
 const RULES = {
   js: JS,
   jsx: JS,
+  python: PYTHON,
+  java: JAVA,
+  cpp: CPP,
   html: [
     ['comment', /<!--[\s\S]*?-->/],
     ['tag', /<\/?[A-Za-z!][\w-]*|\/?>/],

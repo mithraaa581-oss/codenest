@@ -290,7 +290,16 @@ export function videosIn(subject, lang) {
   return subject.videos.filter((v) => v.lang === lang);
 }
 
-export const totalVideos = tutorialSubjects.reduce((n, s) => n + s.videos.length, 0);
+// Find a video by its YouTube id, together with the subject it belongs to.
+export function findVideo(videoId) {
+  for (const subject of tutorialSubjects) {
+    const video = subject.videos.find((v) => v.id === videoId);
+    if (video) return { video, subject };
+  }
+  return null;
+}
+
+export const totalVideos =tutorialSubjects.reduce((n, s) => n + s.videos.length, 0);
 
 if (import.meta.env?.DEV) {
   for (const subject of tutorialSubjects) {

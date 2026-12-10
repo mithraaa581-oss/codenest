@@ -4,10 +4,11 @@
 // The first video is ready to play; the others are listed underneath to switch to.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, PlayCircle, Video } from 'lucide-react';
+import { ArrowRight, CheckCircle2, PlayCircle, Video } from 'lucide-react';
 
 import { VIDEO_LANGUAGES, videosIn } from '../data/tutorials.js';
 import { useVideoLanguage } from '../hooks/useVideoLanguage.js';
+import { useWatched } from '../hooks/useWatched.js';
 import VideoPlayer from './VideoPlayer.jsx';
 import './VideoTutorials.css';
 
@@ -37,6 +38,7 @@ export function LanguageTabs({ lang, onChange, counts, label = 'Video language' 
 export default function VideoTutorials({ subject }) {
   const { lang, setLang } = useVideoLanguage();
   const [chosenId, setChosenId] = useState(null);
+  const { isDone } = useWatched();
 
   if (!subject) return null;
 
@@ -72,7 +74,9 @@ export default function VideoTutorials({ subject }) {
                     aria-current={v.id === current.id ? 'true' : undefined}
                     onClick={() => setChosenId(v.id)}
                   >
-                    <PlayCircle size={18} aria-hidden />
+                    {isDone(v.id)
+                      ? <CheckCircle2 size={18} className="video-tutorials__done" aria-label="Watched" />
+                      : <PlayCircle size={18} aria-hidden />}
                     <span>{v.title}</span>
                     <small>{v.channel} · {v.length}</small>
                   </button>

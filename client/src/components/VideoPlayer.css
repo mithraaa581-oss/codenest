@@ -68,6 +68,62 @@
   font-weight: 600;
 }
 
+/* Watch progress: the badges and the thin bar along the bottom of the thumbnail. */
+.video-player-wrap {
+  position: relative;
+}
+.video-player__watched,
+.video-player__resume {
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.15em 0.55em;
+  border-radius: var(--radius-full);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.video-player__watched {
+  background: var(--color-success);
+}
+.video-player__resume {
+  background: rgba(0, 0, 0, 0.75);
+}
+.video-player__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.video-player__progress span {
+  display: block;
+  height: 100%;
+  background: var(--gradient-brand);
+}
+.video-player__restart {
+  position: absolute;
+  right: var(--space-2);
+  top: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  cursor: pointer;
+}
+.video-player__restart:hover {
+  background: #000;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .video-player--poster img,
   .video-player__play {
