@@ -125,6 +125,43 @@
   display: none;
 }
 
+/* "Install app": a small gradient pill, so it stands out from the other buttons. */
+.navbar__install {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  color: #fff;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+.navbar__install:hover {
+  transform: translateY(-1px);
+}
+/* On phones the word is hidden to save space; the button keeps its name via `title`. */
+@media (max-width: 480px) {
+  .navbar__install {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .navbar__install span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
 /* Small screens: hide links behind the menu button. */
 @media (max-width: 760px) {
   .navbar__toggle {

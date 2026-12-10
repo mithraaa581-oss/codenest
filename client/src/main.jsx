@@ -7,6 +7,10 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles/tokens.css';
 import './styles/global.css';
+import { registerServiceWorker } from './pwa/install.js';
+
+// Lets CodeNest be installed as an app and open offline (see src/pwa/).
+registerServiceWorker();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,12 +1,13 @@
 // Navbar: logo, page links, theme switch and a menu button on small screens.
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 
 import Logo from './Logo.jsx';
 import { useTheme } from '../../hooks/useTheme.js';
 import { useProgress } from '../../hooks/useProgress.js';
 import { useProfile } from '../../hooks/useProfile.js';
+import { useInstallPrompt } from '../../pwa/install.js';
 import Avatar from '../Avatar.jsx';
 import { totalTopics } from '../../data/roadmap.js';
 import './Navbar.css';
@@ -25,6 +26,7 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { doneCount } = useProgress();
   const { profile } = useProfile();
+  const install = useInstallPrompt();
   const percent = Math.round((doneCount / totalTopics) * 100);
 
   // Close the mobile menu whenever the page changes.
@@ -71,6 +73,14 @@ export default function Navbar() {
               </Link>
             </li>
           </ul>
+
+          {/* Only shown when the browser allows installing CodeNest as an app. */}
+          {install && (
+            <button type="button" className="navbar__install" onClick={install} title="Install CodeNest as an app">
+              <Download size={17} aria-hidden />
+              <span>Install app</span>
+            </button>
+          )}
 
           <button
             type="button"
