@@ -47,6 +47,11 @@ self.addEventListener('fetch', (event) => {
   // from another website go straight to the network as normal.
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  // Server answers (/api/...) change all the time (your saved progress, who is logged in),
+  // so they must never come from the saved copies. This matters when the server and the
+  // website share one address (the Zoho Catalyst setup).
+  if (url.pathname.startsWith('/api/')) return;
+
   // Opening a page (e.g. /codenest/tutorials): try the network first so you get the newest
   // version; with no internet, fall back to the saved app. React then shows the right page.
   if (request.mode === 'navigate') {

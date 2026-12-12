@@ -10,6 +10,9 @@ import Projects from './pages/Projects.jsx';
 import Tutorials from './pages/Tutorials.jsx';
 import Lesson from './pages/Lesson.jsx';
 import Profile from './pages/Profile.jsx';
+import Login from './pages/Login.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
+import VerifyEmail from './pages/VerifyEmail.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -25,6 +28,10 @@ export default function App() {
         {/* :topicId is a URL parameter: /learn/git gives topicId = "git" */}
         <Route path="learn/:topicId" element={<Lesson />} />
         <Route path="profile" element={<Profile />} />
+        {/* Accounts: log in, sign up, forgot password (/login?mode=…) and the links in our emails. */}
+        <Route path="login" element={<Login />} />
+        <Route path="reset-password" element={<ResetPassword />} />
+        <Route path="verify-email" element={<VerifyEmail />} />
         {/* `*` matches any URL we have not listed: show a friendly 404 page. */}
         <Route path="*" element={<NotFound />} />
       </Route>

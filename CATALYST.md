@@ -95,4 +95,8 @@ At the end, the CLI prints your app's address, something like
 | *"You have sent a lot of messages"* | The limit is 40 messages per visitor per hour. Change it with the `CHAT_LIMIT_PER_HOUR` variable. |
 
 Optional settings (environment variables): `CHAT_LIMIT_PER_HOUR`, `CLAUDE_MODEL`, `MOCK_AI`.
+
+**Accounts (log in, forgot password):** add `DATABASE_URL` (a PostgreSQL database such as Neon; AppSail's disk is
+not permanent), `APP_URL` (your app's address) and `RESEND_API_KEY` + `MAIL_FROM` for reset emails.
+See Part 2b of [DEPLOYMENT.md](DEPLOYMENT.md).
 The **development** and **production** environments keep separate variables. When you move the app to production, add `ANTHROPIC_API_KEY` there as well.

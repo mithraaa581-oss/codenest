@@ -15,3 +15,6 @@ const SAME_ORIGIN = raw === '/';
 export const API_URL = raw.replace(/\/$/, ''); // "/" becomes "", so requests go to "/api/chat"
 
 export const CHAT_ENABLED = SAME_ORIGIN || API_URL !== '';
+
+// Accounts (log in, sync progress) also need the server, so they are on whenever it is.
+export const API_ENABLED = CHAT_ENABLED;

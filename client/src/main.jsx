@@ -8,9 +8,13 @@ import App from './App.jsx';
 import './styles/tokens.css';
 import './styles/global.css';
 import { registerServiceWorker } from './pwa/install.js';
+import { startCloudSync } from './sync/cloudSync.js';
 
 // Lets CodeNest be installed as an app and open offline (see src/pwa/).
 registerServiceWorker();
+
+// When you are logged in, copies your progress to your account (see src/sync/cloudSync.js).
+startCloudSync();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
