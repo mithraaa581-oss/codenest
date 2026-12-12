@@ -15,6 +15,8 @@ import { quizScoresStore, useQuizScores } from '../hooks/useQuizScores.js';
 import { activityStore, bestStreak, currentStreak, dayKey, useActivity } from '../hooks/useActivity.js';
 import { AVATAR_COLORS, GOALS, profileStore, useProfile } from '../hooks/useProfile.js';
 import Avatar from '../components/Avatar.jsx';
+import AccountCard from '../components/AccountCard.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import PhotoPicker from '../components/PhotoPicker.jsx';
 import { resizeToSquare, validateImage } from '../utils/image.js';
 import ProgressRing from '../components/ProgressRing.jsx';
@@ -49,6 +51,7 @@ export default function Profile() {
   const { isDone, doneCount, nextTopic } = useProgress();
   const scores = useQuizScores();
   const activity = useActivity();
+  const { loggedIn } = useAuth();
   const [editing, setEditing] = useState(false);
   const [photoError, setPhotoError] = useState('');
   const photoInput = useRef(null); // the hidden file input behind the header's camera button
@@ -158,6 +161,7 @@ export default function Profile() {
         {editing ? (
           <ProfileForm
             profile={profile}
+            loggedIn={loggedIn}
             onSave={(changes) => { update(changes); setEditing(false); }}
             onCancel={() => setEditing(false)}
           />
@@ -175,6 +179,9 @@ export default function Profile() {
             </section>
           )
         )}
+
+        {/* ---------- Account: log in to save progress, or your account details ---------- */}
+        <AccountCard />
 
         {/* ---------- Stat cards ---------- */}
         <section className="profile__stats" aria-label="Your statistics">
@@ -327,7 +334,11 @@ export default function Profile() {
         <section className="profile__danger" aria-labelledby="danger-title">
           <div>
             <h2 id="danger-title">Reset everything</h2>
-            <p className="profile__muted">Your data is stored only in this browser. Resetting deletes it permanently.</p>
+            <p className="profile__muted">
+              {loggedIn
+                ? 'Deletes your progress, scores, streak and profile, here and in your account. This cannot be undone.'
+                : 'Your data is stored only in this browser. Resetting deletes it permanently.'}
+            </p>
           </div>
           <button type="button" className="btn btn--danger btn--sm" onClick={resetEverything}>
             <Trash2 size={16} aria-hidden /> Delete my data
@@ -340,7 +351,7 @@ export default function Profile() {
 
 // ---------- Edit form ----------
 // The form edits a "draft" copy; nothing is saved until you press Save.
-function ProfileForm({ profile, onSave, onCancel }) {
+function ProfileForm({ profile, loggedIn, onSave, onCancel }) {
   const [draft, setDraft] = useState(profile);
   const [error, setError] = useState('');
 
@@ -365,7 +376,7 @@ function ProfileForm({ profile, onSave, onCancel }) {
     <form className="card profile-form" onSubmit={submit} noValidate>
       <div className="profile-form__head">
         <h2>Edit profile</h2>
-        <p className="profile__muted">Saved in this browser only.</p>
+        <p className="profile__muted">{loggedIn ? 'Saved to your account.' : 'Saved in this browser only.'}</p>
       </div>
 
       <PhotoPicker

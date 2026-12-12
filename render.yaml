@@ -1,5 +1,5 @@
-# Render "Blueprint": tells Render how to run the CodeNest mentor server.
-# On render.com choose New > Blueprint, pick this repository, and fill in the two secret values.
+# Render "Blueprint": tells Render how to run the CodeNest server (AI mentor + accounts).
+# On render.com choose New > Blueprint, pick this repository, and fill in the secret values.
 services:
   - type: web
     name: codenest-api
@@ -12,7 +12,19 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      - key: GEMINI_API_KEY
+        sync: false # secret: free Gemini key from aistudio.google.com (the mentor uses Gemini when this is set)
       - key: ANTHROPIC_API_KEY
-        sync: false # secret: Render asks you for it, it is never stored in the repository
+        sync: false # secret, optional: a Claude key instead of Gemini. Render asks you; never stored in the repository
       - key: ALLOWED_ORIGINS
         sync: false # e.g. https://mithraaa581-oss.github.io
+      - key: DATABASE_URL
+        sync: false # PostgreSQL address for accounts (e.g. from neon.tech). Render's free disk is wiped on deploy.
+      - key: APP_URL
+        sync: false # the website's address for password-reset links, e.g. https://mithraaa581-oss.github.io/codenest
+      - key: RESEND_API_KEY
+        sync: false # from resend.com, to send "forgot password" emails
+      - key: MAIL_FROM
+        sync: false # e.g. CodeNest <onboarding@resend.dev>
+      - key: GOOGLE_CLIENT_ID
+        sync: false # optional: shows "Continue with Google" (from Google Cloud > Credentials)

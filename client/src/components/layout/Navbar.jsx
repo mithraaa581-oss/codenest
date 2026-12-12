@@ -1,12 +1,13 @@
-// Navbar: logo, page links, theme switch and a menu button on small screens.
+// Navbar: logo, page links, theme switch, a "Log in" button (or your avatar) and a menu button on small screens.
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Download, LogIn, Menu, Moon, Sun, X } from 'lucide-react';
 
 import Logo from './Logo.jsx';
 import { useTheme } from '../../hooks/useTheme.js';
 import { useProgress } from '../../hooks/useProgress.js';
 import { useProfile } from '../../hooks/useProfile.js';
+import { useAuth } from '../../hooks/useAuth.js';
 import { useInstallPrompt } from '../../pwa/install.js';
 import Avatar from '../Avatar.jsx';
 import { totalTopics } from '../../data/roadmap.js';
@@ -27,6 +28,7 @@ export default function Navbar() {
   const { doneCount } = useProgress();
   const { profile } = useProfile();
   const install = useInstallPrompt();
+  const { enabled: accountsOn, loggedIn } = useAuth();
   const percent = Math.round((doneCount / totalTopics) * 100);
 
   // Close the mobile menu whenever the page changes.
@@ -91,6 +93,14 @@ export default function Navbar() {
           >
             {theme === 'dark' ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}
           </button>
+
+          {/* Logged out (and the server is set up): offer to log in. Your avatar still opens the profile. */}
+          {accountsOn && !loggedIn && pathname !== '/login' && (
+            <Link to="/login" className="navbar__login" title="Log in or create an account">
+              <LogIn size={17} aria-hidden />
+              <span>Log in</span>
+            </Link>
+          )}
 
           <NavLink
             to="/profile"

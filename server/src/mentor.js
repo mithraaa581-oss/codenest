@@ -1,22 +1,34 @@
-// Talks to Claude and streams the reply back as it is written.
+// Talks to the AI and streams the reply back as it is written.
+//
+// Which AI answers is chosen from the server's settings (server/.env, or the host's settings):
+//   MOCK_AI=1        → practice replies, no AI and no cost
+//   GEMINI_API_KEY   → Google Gemini (has a free tier; see gemini.js)
+//   ANTHROPIC_API_KEY → Claude
 import Anthropic from '@anthropic-ai/sdk';
 
 import { SYSTEM_PROMPT } from './prompt.js';
+import { GEMINI_MODEL, streamGeminiReply } from './gemini.js';
+
+export const AI_PROVIDER =
+  process.env.MOCK_AI === '1' ? 'mock' : process.env.GEMINI_API_KEY ? 'gemini' : 'claude';
 
 // The client reads ANTHROPIC_API_KEY from the environment. Never put the key in code.
-const client = process.env.MOCK_AI === '1' ? null : new Anthropic();
+const client = AI_PROVIDER === 'claude' ? new Anthropic() : null;
 
 const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+export const AI_MODEL = AI_PROVIDER === 'gemini' ? GEMINI_MODEL : AI_PROVIDER === 'claude' ? MODEL : 'none';
 
 // Sends text pieces to `onText` as they arrive. Resolves with how the reply ended.
 // `signal` lets us stop generating (and stop paying) when the learner closes the chat.
 export async function streamMentorReply({ messages, context }, { onText, signal }) {
-  if (!client) return mockReply(messages, onText, signal);
+  if (AI_PROVIDER === 'mock') return mockReply(messages, onText, signal);
 
   // Tell the mentor which page the learner is on, without changing the cached system prompt.
   const history = context
     ? [...messages.slice(0, -1), withContext(messages.at(-1), context)]
     : messages;
+
+  if (AI_PROVIDER === 'gemini') return streamGeminiReply({ system: SYSTEM_PROMPT, messages: history }, { onText, signal });
 
   const stream = client.beta.messages.stream(
     {
